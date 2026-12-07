@@ -28,6 +28,10 @@ services:
   gsm_caddy:
     image: caddy:2
     container_name: gsm_caddy
+    # Sans cette ligne, le conteneur reste `restart=no` : au reboot du VPS,
+    # gsm_app revient (il l'a, lui) mais gsm_caddy non → 502 sur gsm.cote7.com
+    # via le Caddy maître. Constaté le 2026-12-07.
+    restart: unless-stopped
     ports:
       - "7777:8000"
     volumes:
